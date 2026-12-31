@@ -1,0 +1,11 @@
+dept_name,appointments,no_show_pct,avg_wait_minutes,avg_rating
+General Medicine,16142,12.7,39.7,3.84
+Pediatrics,6893,11.8,37.7,3.90
+Cardiology,6231,11.7,35.0,3.99
+Orthopedics,9229,12.1,32.5,4.04
+Obstetrics & Gynecology,5686,13.3,31.9,4.03
+Pulmonology,3750,12.5,26.7,4.19
+Neurology,3483,12.3,26.5,4.19
+General Surgery,4862,13.6,24.6,4.22
+Nephrology,2954,12.5,24.1,4.20
+Oncology,1845,12.0,20.9,4.29

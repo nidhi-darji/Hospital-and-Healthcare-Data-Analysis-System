@@ -1,0 +1,11 @@
+dept_name,patients_in_hospital,longest_stay_so_far_days
+Cardiology,11,7
+Pulmonology,10,5
+General Medicine,8,4
+Orthopedics,8,5
+Oncology,7,7
+Neurology,7,23
+Pediatrics,6,6
+Nephrology,6,6
+Obstetrics & Gynecology,5,6
+General Surgery,5,4

@@ -1,0 +1,11 @@
+diagnosis,dept_name,admissions,avg_stay_days,avg_bill
+Normal Delivery,Obstetrics & Gynecology,878,2.4,41850
+COPD / Asthma,Pulmonology,782,4.9,42213
+Bone Fracture,Orthopedics,719,4.7,80538
+Viral Fever,General Medicine,717,2.9,15936
+Diabetes Complications,General Medicine,696,5.2,33155
+Gastroenteritis (Child),Pediatrics,673,2.8,17265
+Chronic Kidney Disease,Nephrology,667,5.0,45982
+Dengue Fever,General Medicine,642,4.6,28468
+C-Section Delivery,Obstetrics & Gynecology,575,4.2,88937
+Heart Failure,Cardiology,559,7.2,77628

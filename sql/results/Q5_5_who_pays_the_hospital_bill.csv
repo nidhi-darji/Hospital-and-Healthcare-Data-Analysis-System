@@ -1,0 +1,5 @@
+insurance_type,billed,paid_by_insurance_pct,pending_pct,paid_by_patient_pct
+Self-Pay,304171400,0.0,0.0,100.0
+Ayushman Bharat (PM-JAY),279108360,86.8,3.9,9.3
+Private Insurance,274235310,74.7,3.5,21.7
+CGHS / ESI,104327190,92.1,3.4,4.5

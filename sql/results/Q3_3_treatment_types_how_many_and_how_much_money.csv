@@ -1,0 +1,7 @@
+category,treatments,total_cost,avg_cost,cost_share_pct
+Surgery,4892,428668570,87626,70.6
+Medical Therapy,7921,45962830,5803,7.6
+Critical Care,761,45659510,59999,7.5
+Cancer Therapy,646,40463720,62637,6.7
+Lab Test,15121,24857190,1644,4.1
+Imaging,5924,21816360,3683,3.6

@@ -1,0 +1,30 @@
+diagnosis,discharges,recovered_or_improved_pct,referred_pct,death_pct
+Lung Cancer,220,90.9,2.3,6.82
+Heart Attack,549,91.3,2.0,6.74
+Stroke,463,92.2,1.5,6.26
+Heart Failure,554,93.9,2.5,3.61
+Pneumonia,394,93.9,2.8,3.30
+Chronic Kidney Disease,665,94.4,3.2,2.41
+Tuberculosis,289,94.8,3.1,2.08
+COPD / Asthma,773,95.9,2.3,1.81
+Diabetes Complications,692,97.3,1.3,1.45
+Breast Cancer,382,96.1,2.6,1.31
+Oral Cancer,362,95.9,3.0,1.10
+Hypertensive Crisis,434,96.5,2.8,0.69
+Dengue Fever,641,98.3,1.1,0.62
+Uterine Fibroids,226,98.2,1.3,0.44
+Slipped Disc,231,98.3,1.3,0.43
+Viral Fever,717,99.0,0.7,0.28
+Epilepsy,352,96.0,3.7,0.28
+Bronchiolitis (Child),398,98.0,1.8,0.25
+Typhoid,413,96.9,2.9,0.24
+Viral Fever (Child),416,97.4,2.4,0.24
+Gastroenteritis (Child),672,96.9,3.0,0.15
+Bone Fracture,714,97.2,2.7,0.14
+Kidney Stones,456,98.0,2.0,0.00
+Appendicitis,547,96.5,3.5,0.00
+Hernia,360,97.2,2.8,0.00
+Gallstones,509,97.8,2.2,0.00
+C-Section Delivery,571,96.3,3.7,0.00
+Normal Delivery,877,96.5,3.5,0.00
+Knee Osteoarthritis,388,96.9,3.1,0.00

@@ -1,0 +1,14 @@
+table,problem,rows_fixed,fix
+appointments,Duplicate rows,320,Kept the first copy
+admissions,Duplicate rows,70,Kept the first copy
+treatments,Duplicate rows,140,Kept the first copy
+patients,"Gender written in different ways (M, male, Male)",1264,Changed to Male / Female
+patients,City with extra spaces or capital letters,492,Trimmed and made Title Case
+patients,City missing,180,Set to Unknown
+patients,Blood group missing,260,Set to Unknown
+patients,Impossible age (below 0 or above 110),24,Replaced with the median age
+appointments,Date written as DD/MM/YYYY,1500,Changed to YYYY-MM-DD
+appointments,Status in capital letters,700,Changed to Completed / No-Show / Cancelled
+appointments,Negative waiting time,60,Removed the minus sign
+appointments,Patient ID not in the patient list,18,Deleted the row
+admissions,Discharge date before admit date,35,Swapped the two dates

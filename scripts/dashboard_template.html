@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospital Analytics Dashboard</title>
+<style>
+:root{color-scheme:light;--page:#f4f6f8;--card:#fff;--ink:#191919;--ink2:#5c5c5c;--line:#e3e6ea;--s1:#257de0;--s1l:#b6d5f8;--s2:#f47230;--good:#006c10;--bad:#c02f30}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#101214;--card:#191919;--ink:#efefef;--ink2:#a3a3a3;--line:#303336;--s1:#338ced;--s1l:#1f4672;--s2:#e76624;--good:#3ecb52;--bad:#ff8080}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:26px;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--ink2);margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:22px 0 18px}
+label{display:grid;gap:4px;font-size:13px;color:var(--ink2)}
+select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px}
+button{cursor:pointer}
+button:hover,select:hover{border-color:var(--s1)}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.kpi{padding:16px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.kpi span{color:var(--ink2);font-size:13.5px;display:block}
+.kpi b{font-size:27px;font-weight:650;letter-spacing:-.02em;display:block;line-height:1.25}
+.kpi small{font-size:13px;color:var(--ink2)}
+.kpi small .up{color:var(--good)}.kpi small .down{color:var(--bad)}.kpi small span{display:inline;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;grid-column:span 6;min-width:0}
+.wide{grid-column:span 12}.third{grid-column:span 4}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-bottom:8px}
+h2{font-size:16px;margin:0;line-height:1.3}
+.note{color:var(--ink2);font-size:13px;margin:2px 0 0}
+.tbl{padding:4px 10px;min-height:32px;font-size:13px;color:var(--ink2);white-space:nowrap}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.seg button{min-height:34px;padding:4px 12px;font-size:13.5px}
+.seg button[aria-pressed=true]{background:var(--s1);border-color:var(--s1);color:#fff}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--ink2);font-size:12.5px;font-family:inherit}
+svg text.v,svg text.n{fill:var(--ink)}
+.hit{fill:transparent}.hit:hover{fill:var(--ink);fill-opacity:.05}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--ink2);margin-bottom:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child,.docs td:nth-child(2),.docs th:nth-child(2){text-align:left}
+th{color:var(--ink2);font-weight:600;font-size:13px;position:sticky;top:0;background:var(--card)}
+th button{all:unset;cursor:pointer}th button:focus-visible{outline:2px solid var(--s1)}
+.scroll{overflow:auto;max-height:400px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);padding:6px 10px;border-radius:7px;font-size:13px;opacity:0;z-index:9;max-width:240px;white-space:pre-line}
+footer{color:var(--ink2);font-size:13px;margin-top:22px;max-width:80ch}
+@media (max-width:900px){.card,.third{grid-column:span 12}.kpis{grid-template-columns:repeat(2,1fr)}.kpi{padding:12px 14px}.kpi b{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Hospital Analytics Dashboard</h1>
+<p class="sub">December 2024 to November 2026. Practice data made by a computer, not real patients.</p>
+<div class="filters">
+  <label>Period<select id="per"><option value="all">Both years</option><option value="0">Year 1 (Dec 2024 to Nov 2025)</option><option value="1">Year 2 (Dec 2025 to Nov 2026)</option></select></label>
+  <label>Department<select id="dep"></select></label>
+  <button id="reset">Reset</button>
+</div>
+<section class="kpis" id="kpis" aria-live="polite"></section>
+<section class="grid" id="grid"></section>
+<footer>Bed occupancy is beds in use each night divided by beds available. A readmission is the same patient admitted again within 30 days of going home; deaths and discharges after 31 October 2026 are left out. Revenue is OPD fees plus hospital bills, counted on the discharge date. December 2024 looks low because the data starts with empty beds.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script>
+const D=/*DATA*/null;
+const $=s=>document.querySelector(s),nf=new Intl.NumberFormat('en-IN'),N=x=>nf.format(Math.round(x)),pc=x=>(100*x).toFixed(1)+'%',cr=x=>'₹'+(x/1e7).toFixed(2)+' cr';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let per='all',dep=-1,metric=0,sortBy=2,sortDir=-1;const open={};
+D.depts.forEach((d,i)=>$('#dep').insertAdjacentHTML('beforeend',(i?'':'<option value="-1">All departments</option>')+`<option value="${i}">${esc(d)}</option>`));
+const M=p=>p==='all'?[...Array(24).keys()]:[...Array(12).keys()].map(k=>k+12*p);
+const DS=()=>dep<0?D.depts.map((_,i)=>i):[dep];
+const sum=(c,p=per,ds=DS())=>{let t=0;for(const m of M(p))for(const d of ds)t+=c[m][d];return t};
+const vec=(c,n,p=per,ds=DS())=>{const t=Array(n).fill(0);for(const m of M(p))for(const d of ds)for(let k=0;k<n;k++)t[k]+=c[m][d][k];return t};
+const div=(a,b)=>b?a/b:0;
+const K=[
+ ['OPD appointments',p=>sum(D.opd.n,p),N,0],['Admissions',p=>sum(D.ipd.n,p),N,0],
+ ['Revenue',p=>sum(D.opd.fee,p)+sum(D.bill.amt,p),cr,1],['Bed occupancy',p=>div(sum(D.beds.used,p),sum(D.beds.avail,p)),pc,0],
+ ['No-show rate',p=>div(sum(D.opd.ns,p),sum(D.opd.n,p)),pc,-1],['Average OPD wait',p=>div(sum(D.opd.wait,p),sum(D.opd.done,p)),x=>x.toFixed(1)+' min',-1],
+ ['Average stay',p=>div(sum(D.ipd.stay,p),sum(D.ipd.out,p)),x=>x.toFixed(1)+' days',0],['Readmitted in 30 days',p=>div(sum(D.ipd.back,p),sum(D.ipd.base,p)),pc,-1]];
+function kpis(){$('#kpis').innerHTML=K.map(([n,f,fmt,good])=>{const v=f(per);let s='';
+ if(per==='1'){const o=f('0'),isP=fmt===pc,ch=isP?(v-o)*100:div(v-o,o)*100,t=(ch>=0?'▲ ':'▼ ')+Math.abs(ch).toFixed(1)+(isP?' points':'%');
+  s=`<small><span style="display:inline" class="${good&&Math.abs(ch)>=.05?(ch*good>0?'up':'down'):''}">${t}</span> vs Year 1</small>`}
+ return `<div class="kpi"><span>${n}</span><b>${fmt(v)}</b>${s}</div>`}).join('')}
+const W=el=>Math.max(280,el.clientWidth);
+const hit=(x,y,w,h,t)=>`<rect class="hit" x="${x}" y="${y}" width="${w}" height="${h}" data-t="${esc(t)}"/>`;
+const topR=(x,y,w,h)=>{const r=Math.min(4,w/2,h);return h<=0?'':`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`};
+const endR=(x,y,w,h)=>{const r=Math.min(4,h/2,w);return w<=0?'':`M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`};
+function cols(el,labs,vals,fmt,{hi=null,tips}={}){const w=W(el),h=230,b=26,t=20,mx=Math.max(...vals,1e-9),s=w/labs.length,bw=Math.min(44,s*.62);let o='';
+ vals.forEach((v,i)=>{const H=(h-b-t)*v/mx,x=s*i+(s-bw)/2,y=h-b-H;o+=`<path d="${topR(x,y,bw,H)}" fill="var(${hi===null||hi.includes(i)?'--s1':'--s1l'})"/><text class="v" x="${s*(i+.5)}" y="${y-6}" text-anchor="middle">${fmt(v)}</text><text x="${s*(i+.5)}" y="${h-8}" text-anchor="middle">${esc(s<38?labs[i].replace(/ (am|pm)$/,''):labs[i])}</text>`+hit(s*i,0,s,h,tips[i])});
+ el.innerHTML=`<svg height="${h}" viewBox="0 0 ${w} ${h}"><line x1="0" x2="${w}" y1="${h-b}" y2="${h-b}" stroke="var(--line)"/>${o}</svg>`}
+function bars(el,labs,vals,fmt,{ref=null,hi=null,tips,max}={}){const w=W(el),lw=Math.min(w*.54,Math.max(...labs.map(x=>x.length))*7+14),rh=28,top=ref?22:2,h=labs.length*rh+top,mx=Math.max(...vals,ref?ref.v:0,max||0,1e-9),pw=w-lw-66;let o='';
+ vals.forEach((v,i)=>{const y=top+i*rh+5,bw=pw*v/mx,on=hi===null||hi===i;o+=`<text class="n" x="${lw-10}" y="${y+13}" text-anchor="end">${esc(labs[i])}</text><path d="${endR(lw,y,bw,18)}" fill="var(${on?'--s1':'--s1l'})"/>`;
+  const inside=ref&&bw>44;o+=`<text class="v" ${inside?`style="fill:${on?'#fff':'var(--ink)'}"`:''} x="${inside?lw+bw-8:lw+bw+7}" y="${y+13}" text-anchor="${inside?'end':'start'}">${fmt(v)}</text>`+hit(0,top+i*rh,w,rh,tips[i])});
+ if(ref){const x=lw+pw*ref.v/mx;o+=`<line x1="${x}" x2="${x}" y1="${top-4}" y2="${h}" stroke="var(--ink2)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${x}" y="12" text-anchor="middle">${ref.t}</text>`}
+ el.innerHTML=`<svg height="${h}" viewBox="0 0 ${w} ${h}">${o}</svg>`}
+const nice=m=>{const p=10**Math.floor(Math.log10(m)),k=[1,2,2.5,5,10].find(k=>k*p*4>=m);return k*p};
+const T=[['Appointments',m=>DS().reduce((t,d)=>t+D.opd.n[m][d],0),N],['Admissions',m=>DS().reduce((t,d)=>t+D.ipd.n[m][d],0),N],
+ ['Revenue',m=>DS().reduce((t,d)=>t+D.opd.fee[m][d]+D.bill.amt[m][d],0)/1e7,x=>'₹'+(+x.toFixed(2))+' cr'],
+ ['Bed occupancy',m=>100*DS().reduce((t,d)=>t+D.beds.used[m][d],0)/DS().reduce((t,d)=>t+D.beds.avail[m][d],0),x=>(+x.toFixed(1))+'%'],
+ ['No-show rate',m=>100*div(DS().reduce((t,d)=>t+D.opd.ns[m][d],0),DS().reduce((t,d)=>t+D.opd.n[m][d],0)),x=>(+x.toFixed(1))+'%']];
+function line(el){const ms=M(per),f=T[metric][1],fmt=T[metric][2],v=ms.map(f),w=W(el),h=250,l=64,r=54,t=16,b=28,mx0=Math.max(...v,1e-9);let st=nice(mx0/ .98/1),mx=Math.ceil(mx0/st)*st;
+ const X=i=>l+(w-l-r)*i/(v.length-1),Y=x=>t+(h-t-b)*(1-x/mx);let o='';for(let k=0;k<=mx/st+1e-6;k++)o+=`<line x1="${l}" x2="${w-r}" y1="${Y(k*st)}" y2="${Y(k*st)}" stroke="var(--line)"/><text x="${l-8}" y="${Y(k*st)+4}" text-anchor="end">${fmt(k*st)}</text>`;
+ const step=Math.ceil(v.length/((w-l-r)/80));ms.forEach((m,i)=>{if(i%step===0)o+=`<text x="${X(i)}" y="${h-6}" text-anchor="middle">${D.months[m]}</text>`});
+ o+=`<path d="M${v.map((y,i)=>X(i)+','+Y(y)).join('L')}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>`;
+ const e=v.length-1;o+=`<circle cx="${X(e)}" cy="${Y(v[e])}" r="4.5" fill="var(--s1)" stroke="var(--card)" stroke-width="2"/><text class="v" x="${X(e)+8}" y="${Y(v[e])+4}">${fmt(v[e])}</text>`;
+ const s=(w-l-r)/e;ms.forEach((m,i)=>o+=hit(X(i)-s/2,t,s,h-t-b,D.months[m]+'\n'+T[metric][0]+': '+fmt(v[i])));el.innerHTML=`<svg height="${h}" viewBox="0 0 ${w} ${h}">${o}</svg>`}
+function pairs(el,labs,A,B){const w=W(el),h=230,b=26,t=12,mx0=Math.max(...A,...B,1),st=nice(mx0),mx=Math.ceil(mx0/st)*st,l=46,s=(w-l)/labs.length,bw=Math.min(24,s*.36),Y=x=>t+(h-t-b)*(1-x/mx);let o='';
+ for(let k=0;k<=mx/st+1e-6;k++)o+=`<line x1="${l}" x2="${w}" y1="${Y(k*st)}" y2="${Y(k*st)}" stroke="var(--line)"/><text x="${l-8}" y="${Y(k*st)+4}" text-anchor="end">${N(k*st)}</text>`;
+ labs.forEach((n,i)=>{const c=l+s*(i+.5);[[A,-bw-1,'--s1'],[B,1,'--s2']].forEach(([q,dx,col])=>o+=`<path d="${topR(c+dx,Y(q[i]),bw,h-b-Y(q[i]))}" fill="var(${col})"/>`);
+ o+=`<text x="${c}" y="${h-8}" text-anchor="middle">${n}</text>`+hit(l+s*i,t,s,h-t-b,`Age ${n}\nFemale: ${N(A[i])}\nMale: ${N(B[i])}`)});
+ el.innerHTML=`<div class="legend"><span><i style="background:var(--s1)"></i>Female</span><span><i style="background:var(--s2)"></i>Male</span></div><svg height="${h}" viewBox="0 0 ${w} ${h}">${o}</svg>`}
+const all=D.depts.map((_,i)=>i),byDept=f=>all.map(d=>[D.depts[d],f(d),d]).sort((a,b)=>b[1]-a[1]);
+const C={
+ trend:{t:'Month by month',cls:'wide',draw:line,rows:()=>[['Month',...T.map(x=>x[0])],...M(per).map(m=>[D.months[m],...T.map(x=>x[2](x[1](m)))])]},
+ beds:{t:'Bed occupancy by department',n:'Above 85% there is little room for emergencies',get:()=>byDept(d=>div(sum(D.beds.used,per,[d]),sum(D.beds.avail,per,[d]))*100),
+  draw(el){const r=this.get();bars(el,r.map(x=>x[0]),r.map(x=>x[1]),x=>x.toFixed(1)+'%',{ref:{v:85,t:'85% safety line'},hi:dep<0?null:r.findIndex(x=>x[2]===dep),max:92,tips:r.map(x=>`${x[0]}\n${x[1].toFixed(1)}% of beds in use`)})},
+  rows(){return[['Department','Occupancy'],...this.get().map(x=>[x[0],x[1].toFixed(1)+'%'])]}},
+ rev:{t:'Revenue by department',n:'₹ crore, OPD fees plus hospital bills',get:()=>byDept(d=>(sum(D.opd.fee,per,[d])+sum(D.bill.amt,per,[d]))/1e7),
+  draw(el){const r=this.get();bars(el,r.map(x=>x[0]),r.map(x=>x[1]),x=>x.toFixed(1),{hi:dep<0?null:r.findIndex(x=>x[2]===dep),tips:r.map(x=>`${x[0]}\n₹${x[1].toFixed(2)} crore`)})},
+  rows(){return[['Department','Revenue (₹ crore)'],...this.get().map(x=>[x[0],x[1].toFixed(2)])]}},
+ lead:{t:'No-show rate by how early the visit was booked',n:'Early bookings are missed more often',get:()=>{const n=vec(D.lead_.n,5),s=vec(D.lead_.ns,5);return n.map((x,i)=>[D.lead[i],div(s[i],x)*100,x])},
+  draw(el){const r=this.get();cols(el,r.map(x=>x[0]),r.map(x=>x[1]),x=>x.toFixed(1)+'%',{hi:[4],tips:r.map(x=>`Booked ${x[0].toLowerCase()}${x[0]==='Same day'?'':' before'}\n${x[1].toFixed(1)}% missed\n${N(x[2])} appointments`)})},
+  rows(){return[['Booked before','No-show rate','Appointments'],...this.get().map(x=>[x[0],x[1].toFixed(1)+'%',N(x[2])])]}},
+ hour:{t:'Average OPD wait by hour',n:'Minutes',get:()=>{const n=vec(D.hour.done,10),s=vec(D.hour.wait,10);return n.map((x,i)=>[(i+8)%12+1+(i<3?' am':' pm'),div(s[i],x),x])},
+  draw(el){const r=this.get();cols(el,r.map(x=>x[0]),r.map(x=>x[1]),x=>x.toFixed(0),{hi:[1,2,3],tips:r.map(x=>`${x[0]}\nAverage wait ${x[1].toFixed(1)} min\n${N(x[2])} visits`)})},
+  rows(){return[['Hour','Average wait (min)','Visits'],...this.get().map(x=>[x[0],x[1].toFixed(1),N(x[2])])]}},
+ dx:{t:'Top reasons for admission',n:'Number of admissions',get:()=>vec(D.dxs.n,D.dx.length).map((v,i)=>[D.dx[i],v]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,8),
+  draw(el){const r=this.get();bars(el,r.map(x=>x[0]),r.map(x=>x[1]),N,{tips:r.map(x=>`${x[0]}\n${N(x[1])} admissions`)})},rows(){return[['Diagnosis','Admissions'],...this.get().map(x=>[x[0],N(x[1])])]}},
+ chron:{t:'30-day readmission by chronic conditions',n:'Number of long-term conditions the patient has',get:()=>{const n=vec(D.chron.base,5),s=vec(D.chron.back,5);return n.map((x,i)=>[i?String(i):'None',div(s[i],x)*100,x])},
+  draw(el){const r=this.get();cols(el,r.map(x=>x[0]),r.map(x=>x[1]),x=>x.toFixed(1)+'%',{tips:r.map(x=>`Conditions: ${x[0]}\n${x[1].toFixed(1)}% came back\n${N(x[2])} discharges`)})},
+  rows(){return[['Conditions','Readmitted','Discharges'],...this.get().map(x=>[x[0],x[1].toFixed(1)+'%',N(x[2])])]}},
+ age:{t:'Admitted patients by age and gender',cls:'third',n:'Number of admissions',get:()=>{const a=Array(6).fill(0),b=Array(6).fill(0);for(const m of M(per))for(const d of DS())for(let k=0;k<6;k++){a[k]+=D.age.n[m][d][k][0];b[k]+=D.age.n[m][d][k][1]}return[a,b]},
+  draw(el){pairs(el,D.ages,...this.get())},rows(){const[a,b]=this.get();return[['Age','Female','Male'],...D.ages.map((n,i)=>[n,N(a[i]),N(b[i])])]}},
+ claim:{t:'Insurance claims rejected',cls:'third',n:'Rejected as a share of approved plus rejected',get:()=>{const a=vec(D.claim.ap,3),r=vec(D.claim.rj,3),p=vec(D.claim.pe,3);return D.ins.map((n,i)=>[n,div(r[i],a[i]+r[i])*100,a[i],r[i],p[i]])},
+  draw(el){const r=this.get();bars(el,r.map(x=>x[0]),r.map(x=>x[1]),x=>x.toFixed(1)+'%',{tips:r.map(x=>`${x[0]}\nApproved ${N(x[2])}, rejected ${N(x[3])}, pending ${N(x[4])}`)})},
+  rows(){return[['Insurance','Rejected','Approved','Rejected claims','Pending'],...this.get().map(x=>[x[0],x[1].toFixed(1)+'%',N(x[2]),N(x[3]),N(x[4])])]}},
+ model:{t:'Can we predict no-shows?',cls:'third',n:`Actual no-show rate by predicted risk, all departments, Jun to Nov 2026. The riskiest 20% hold ${Math.round(D.model.top*100)}% of no-shows. Filters do not change this chart.`,
+  draw(el){cols(el,W(el)<430?['Lowest','Low','Medium','High','Highest']:D.model.group,D.model.rate,x=>x.toFixed(1)+'%',{hi:[4],tips:D.model.group.map((g,i)=>`${g}\n${D.model.rate[i]}% missed the visit`)})},rows:()=>[['Predicted risk','Actual no-show rate'],...D.model.group.map((g,i)=>[g,D.model.rate[i]+'%'])]},
+ docs:{t:'Doctors',n:'Click a column name to sort',cls:'wide',fixed:1,draw(el){const ys=per==='all'?[0,1]:[+per];
+  const r=D.docs.filter(x=>dep<0||x[1]===dep).map(x=>{const s=[0,0,0,0];ys.forEach(y=>x[2][y].forEach((v,k)=>s[k]+=v));return[x[0],D.depts[x[1]],s[0],div(s[1],s[0]),div(s[2],s[3])]}).sort((a,b)=>(typeof a[sortBy]==='string'?a[sortBy].localeCompare(b[sortBy]):a[sortBy]-b[sortBy])*sortDir);
+  el.innerHTML=`<div class="scroll"><table class="docs"><thead><tr>${['Doctor','Department','Completed visits','Average wait (min)','Average rating (of 5)'].map((h,i)=>`<th aria-sort="${sortBy===i?(sortDir<0?'descending':'ascending'):'none'}"><button data-s="${i}">${h}${sortBy===i?(sortDir<0?' ▼':' ▲'):''}</button></th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${N(x[2])}</td><td>${x[3].toFixed(1)}</td><td>${x[4].toFixed(2)}</td></tr>`).join('')}</tbody></table></div>`}}
+};
+$('#grid').innerHTML=Object.entries(C).map(([k,c])=>`<article class="card ${c.cls||''}"><div class="head"><div><h2>${c.t}</h2>${c.n?`<p class="note">${c.n}</p>`:''}</div>${c.fixed?'':`<button class="tbl" data-k="${k}" aria-pressed="false">Show table</button>`}</div>${k==='trend'?`<div class="seg">${T.map((x,i)=>`<button data-m="${i}">${x[0]}</button>`).join('')}</div>`:''}<div id="c-${k}"></div></article>`).join('');
+function draw(){kpis();document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===metric));
+ for(const k in C){const el=$('#c-'+k);if(open[k]){const[h,...r]=C[k].rows();el.innerHTML=`<div class="scroll"><table><thead><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(y=>`<td>${esc(y)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}else C[k].draw(el)}}
+$('#per').onchange=e=>{per=e.target.value;draw()};$('#dep').onchange=e=>{dep=+e.target.value;draw()};
+$('#reset').onclick=()=>{per='all';dep=-1;$('#per').value='all';$('#dep').value='-1';draw()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){const k=b.dataset.k;open[k]=!open[k];b.textContent=open[k]?'Show chart':'Show table';b.setAttribute('aria-pressed',!!open[k]);draw()}
+ if(b.dataset.m){metric=+b.dataset.m;draw()}if(b.dataset.s){const i=+b.dataset.s;sortDir=sortBy===i?-sortDir:(i<2?1:-1);sortBy=i;draw()}});
+const tip=$('#tip');document.addEventListener('pointermove',e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t){tip.style.opacity=0;return}tip.textContent=t;tip.style.opacity=1;const r=tip.getBoundingClientRect();
+ tip.style.left=Math.max(6,Math.min(innerWidth-r.width-6,e.clientX+14))+'px';tip.style.top=(e.clientY+r.height+22>innerHeight?e.clientY-r.height-12:e.clientY+16)+'px'});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(draw,120)});draw();
+</script>
+</body>
+</html>

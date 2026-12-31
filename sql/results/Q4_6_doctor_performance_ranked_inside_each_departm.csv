@@ -1,0 +1,46 @@
+dept_name,doctor_name,completed_visits,avg_wait_minutes,avg_rating,rank_in_dept
+Cardiology,Dr. Kavita Pandya,1234,35.1,3.99,1
+Cardiology,Dr. Suresh Khan,1136,34.7,3.94,2
+Cardiology,Dr. Kavita Mehta,1097,34.4,4.00,3
+Cardiology,Dr. Anjali Dave,1004,35.4,4.00,4
+Cardiology,Dr. Ritu Shah,775,35.5,4.03,5
+General Medicine,Dr. Nikhil Khan,2086,40.5,3.80,1
+General Medicine,Dr. Aarav Shah,2001,39.6,3.84,2
+General Medicine,Dr. Suresh Sharma,1942,39.2,3.89,3
+General Medicine,Dr. Rohan Khan,1868,40.1,3.83,4
+General Medicine,Dr. Divya Rao,1801,38.5,3.89,5
+General Medicine,Dr. Suresh Reddy,1297,39.4,3.83,6
+General Medicine,Dr. Amit Desai,1287,39.9,3.82,7
+General Medicine,Dr. Rohan Dave,1191,40.0,3.84,8
+General Surgery,Dr. Tanvi Pandya,1124,24.5,4.21,1
+General Surgery,Dr. Priya Mehta,1066,24.4,4.23,2
+General Surgery,Dr. Harsh Verma,933,25.1,4.16,3
+General Surgery,Dr. Rohan Nair,891,24.4,4.29,4
+Nephrology,Dr. Neha Verma,1055,24.0,4.20,1
+Nephrology,Dr. Aarav Mehta,780,24.1,4.19,2
+Nephrology,Dr. Priya Nair,640,24.2,4.19,3
+Neurology,Dr. Tanvi Kulkarni,1107,26.5,4.21,1
+Neurology,Dr. Nikhil Sharma,1055,26.4,4.20,2
+Neurology,Dr. Isha Khan,765,26.4,4.16,3
+Obstetrics & Gynecology,Dr. Isha Pandya,1059,32.2,4.03,1
+Obstetrics & Gynecology,Dr. Harsh Shah,920,31.9,4.05,2
+Obstetrics & Gynecology,Dr. Deepak Khan,893,31.5,4.04,3
+Obstetrics & Gynecology,Dr. Suresh Iyer,640,32.7,4.06,4
+Obstetrics & Gynecology,Dr. Harsh Reddy,603,31.7,3.96,5
+Obstetrics & Gynecology,Dr. Deepak Sharma,601,31.4,4.03,6
+Oncology,Dr. Amit Pandya,560,21.2,4.29,1
+Oncology,Dr. Nikhil Pandya,513,21.0,4.25,2
+Oncology,Dr. Amit Dave,473,20.6,4.34,3
+Orthopedics,Dr. Rohan Gupta,1832,32.6,4.06,1
+Orthopedics,Dr. Divya Sharma,1703,32.8,4.03,2
+Orthopedics,Dr. Meera Reddy,1673,33.0,4.01,3
+Orthopedics,Dr. Rahul Gupta,1368,32.3,4.07,4
+Orthopedics,Dr. Sanjay Kulkarni,1188,31.7,4.06,5
+Pediatrics,Dr. Deepak Shah,1333,37.6,3.86,1
+Pediatrics,Dr. Sanjay Iyer,1241,38.2,3.90,2
+Pediatrics,Dr. Priya Khan,1092,38.2,3.93,3
+Pediatrics,Dr. Vikram Reddy,1089,36.5,3.93,4
+Pediatrics,Dr. Deepak Dave,1020,37.7,3.92,5
+Pulmonology,Dr. Divya Patel,1161,26.3,4.18,1
+Pulmonology,Dr. Ritu Kulkarni,1053,26.8,4.20,2
+Pulmonology,Dr. Anjali Iyer,953,27.1,4.21,3

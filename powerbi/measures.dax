@@ -1,0 +1,42 @@
+// Hospital Analytics - DAX measures
+// Add each one with Home > New measure. Copy one block at a time (name = formula).
+
+Total Appointments = COUNTROWS ( fact_appointments )
+
+Completed Visits = CALCULATE ( [Total Appointments], fact_appointments[status] = "Completed" )
+
+No-Show Rate = DIVIDE ( CALCULATE ( [Total Appointments], fact_appointments[status] = "No-Show" ), [Total Appointments] )
+
+Average Wait (min) = AVERAGE ( fact_appointments[wait_minutes] )
+
+Average Rating = AVERAGE ( fact_appointments[rating] )
+
+Total Admissions = COUNTROWS ( fact_admissions )
+
+Emergency Share = DIVIDE ( CALCULATE ( [Total Admissions], fact_admissions[admission_type] = "Emergency" ), [Total Admissions] )
+
+Average Stay (days) = AVERAGE ( fact_admissions[stay_days] )
+
+Readmission Rate = AVERAGE ( fact_admissions[readmitted_30d] )
+
+Death Rate = DIVIDE ( CALCULATE ( [Total Admissions], fact_admissions[outcome] = "Deceased" ), COUNT ( fact_admissions[stay_days] ) )
+
+Bed Occupancy = DIVIDE ( SUM ( fact_beds[beds_used] ), SUM ( fact_beds[beds_available] ) )
+
+OPD Revenue = SUM ( fact_appointments[fee_paid] )
+
+Hospital Bill Revenue = SUM ( fact_bills[total_amount] )
+
+Total Revenue = [OPD Revenue] + [Hospital Bill Revenue]
+
+Average Bill = AVERAGE ( fact_bills[total_amount] )
+
+Claim Rejection Rate = DIVIDE ( CALCULATE ( COUNTROWS ( fact_bills ), fact_bills[claim_status] = "Rejected" ), CALCULATE ( COUNTROWS ( fact_bills ), fact_bills[claim_status] IN { "Approved", "Rejected" } ) )
+
+Money Pending = SUM ( fact_bills[claim_pending] )
+
+Revenue Year 1 = CALCULATE ( [Total Revenue], dim_date[data_year] = "Year 1" )
+
+Revenue Year 2 = CALCULATE ( [Total Revenue], dim_date[data_year] = "Year 2" )
+
+Revenue Growth = DIVIDE ( [Revenue Year 2] - [Revenue Year 1], [Revenue Year 1] )

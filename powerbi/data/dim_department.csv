@@ -1,0 +1,11 @@
+dept_id,dept_name,floor_no,beds,room_rate
+D01,General Medicine,1,25,2500
+D02,Cardiology,3,16,5500
+D03,Orthopedics,2,13,4000
+D04,Pediatrics,1,9,3000
+D05,Obstetrics & Gynecology,2,11,3500
+D06,General Surgery,3,9,4000
+D07,Neurology,4,10,5500
+D08,Oncology,4,10,5000
+D09,Nephrology,3,9,4500
+D10,Pulmonology,1,11,3500

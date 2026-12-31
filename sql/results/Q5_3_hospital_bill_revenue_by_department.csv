@@ -1,0 +1,11 @@
+dept_name,bills,ipd_revenue,avg_bill,share_pct
+Cardiology,1537,173895500,113140,18.1
+Orthopedics,1333,168593980,126477,17.5
+Oncology,964,122124710,126685,12.7
+General Surgery,1416,117029640,82648,12.2
+Obstetrics & Gynecology,1674,108112060,64583,11.2
+General Medicine,2857,83909550,29370,8.7
+Neurology,815,64372370,78985,6.7
+Nephrology,1121,50078760,44673,5.2
+Pulmonology,1062,45875810,43198,4.8
+Pediatrics,1486,27849880,18742,2.9

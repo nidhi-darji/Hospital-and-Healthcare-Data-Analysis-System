@@ -1,0 +1,11 @@
+treatment_name,category,times_done,avg_cost,total_cost
+Knee Replacement,Surgery,332,218359,72495220
+Angioplasty,Surgery,362,186537,67526470
+Tumour Surgery,Surgery,284,148337,42127700
+C-Section Surgery,Surgery,575,65599,37719610
+Fracture Fixation Surgery,Surgery,432,81868,35366870
+Gallbladder Removal,Surgery,463,72668,33645210
+Appendectomy,Surgery,529,60852,32190610
+Chemotherapy,Cancer Therapy,441,57172,25213050
+Delivery Procedure,Surgery,878,27978,24564260
+Blood Test Panel,Lab Test,13916,1653,23002380

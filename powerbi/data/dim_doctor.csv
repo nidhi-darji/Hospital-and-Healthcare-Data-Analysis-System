@@ -1,0 +1,46 @@
+doctor_id,doctor_name,doctor_department,experience_years,consultation_fee
+DR001,Dr. Rohan Dave,General Medicine,12,600
+DR002,Dr. Rohan Khan,General Medicine,13,600
+DR003,Dr. Amit Desai,General Medicine,17,600
+DR004,Dr. Aarav Shah,General Medicine,13,600
+DR005,Dr. Suresh Reddy,General Medicine,24,650
+DR006,Dr. Nikhil Khan,General Medicine,12,600
+DR007,Dr. Suresh Sharma,General Medicine,15,600
+DR008,Dr. Divya Rao,General Medicine,14,600
+DR009,Dr. Suresh Khan,Cardiology,8,1100
+DR010,Dr. Kavita Mehta,Cardiology,22,1300
+DR011,Dr. Kavita Pandya,Cardiology,9,1100
+DR012,Dr. Ritu Shah,Cardiology,11,1150
+DR013,Dr. Anjali Dave,Cardiology,25,1300
+DR014,Dr. Sanjay Kulkarni,Orthopedics,30,1100
+DR015,Dr. Rohan Gupta,Orthopedics,22,1000
+DR016,Dr. Rahul Gupta,Orthopedics,29,1100
+DR017,Dr. Divya Sharma,Orthopedics,27,1050
+DR018,Dr. Meera Reddy,Orthopedics,16,950
+DR019,Dr. Deepak Dave,Pediatrics,25,800
+DR020,Dr. Vikram Reddy,Pediatrics,12,700
+DR021,Dr. Sanjay Iyer,Pediatrics,16,700
+DR022,Dr. Deepak Shah,Pediatrics,18,750
+DR023,Dr. Priya Khan,Pediatrics,30,800
+DR024,Dr. Deepak Khan,Obstetrics & Gynecology,27,1050
+DR025,Dr. Isha Pandya,Obstetrics & Gynecology,17,950
+DR026,Dr. Suresh Iyer,Obstetrics & Gynecology,21,1000
+DR027,Dr. Harsh Reddy,Obstetrics & Gynecology,8,900
+DR028,Dr. Deepak Sharma,Obstetrics & Gynecology,26,1050
+DR029,Dr. Harsh Shah,Obstetrics & Gynecology,19,1000
+DR030,Dr. Harsh Verma,General Surgery,18,1000
+DR031,Dr. Tanvi Pandya,General Surgery,25,1050
+DR032,Dr. Priya Mehta,General Surgery,21,1000
+DR033,Dr. Rohan Nair,General Surgery,5,850
+DR034,Dr. Tanvi Kulkarni,Neurology,11,1250
+DR035,Dr. Nikhil Sharma,Neurology,8,1200
+DR036,Dr. Isha Khan,Neurology,24,1450
+DR037,Dr. Amit Pandya,Oncology,4,1250
+DR038,Dr. Nikhil Pandya,Oncology,8,1300
+DR039,Dr. Amit Dave,Oncology,20,1500
+DR040,Dr. Priya Nair,Nephrology,23,1300
+DR041,Dr. Neha Verma,Nephrology,17,1200
+DR042,Dr. Aarav Mehta,Nephrology,27,1350
+DR043,Dr. Anjali Iyer,Pulmonology,29,1100
+DR044,Dr. Divya Patel,Pulmonology,6,850
+DR045,Dr. Ritu Kulkarni,Pulmonology,30,1100
